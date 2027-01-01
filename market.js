@@ -1,4 +1,3 @@
-```javascript
 import { db } from "./firebase.js";
 
 import {
@@ -125,4 +124,3 @@ async function loadMarketplaceCars() {
 }
 
 loadMarketplaceCars();
-```
