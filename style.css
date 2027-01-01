@@ -1313,3 +1313,929 @@ header.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.5); }
 /* ── SELL BTN IN NAV ── */
 nav a[href="sell-car.html"] { color: var(--gold); }
 nav a[href="sell-car.html"]:hover { color: var(--gold-light); }
+
+
+/* MASITSA MOTORS CAR PHOTO GALLERY */
+
+.car-gallery {
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+.main-car-image {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+}
+
+.gallery-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin: 15px 0;
+}
+
+.gallery-navigation button {
+  background: var(--gold);
+  color: #000;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.car-thumbnails {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin-top: 15px;
+  padding-bottom: 8px;
+}
+
+.car-thumbnail {
+  width: 100px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 7px;
+  cursor: pointer;
+  opacity: 0.65;
+  border: 2px solid transparent;
+  flex-shrink: 0;
+}
+
+.car-thumbnail.active {
+  opacity: 1;
+  border-color: var(--gold);
+}
+
+@media (max-width: 600px) {
+  .main-car-image {
+    height: 260px;
+  }
+
+  .car-thumbnail {
+    width: 75px;
+    height: 60px;
+  }
+}
+
+
+/* =========================================
+   PREMIUM SELL PAGE DESIGN
+========================================= */
+
+.sell-page-wrapper {
+  position: relative;
+  padding: 115px 20px 80px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(201,168,76,.13), transparent 38%),
+    radial-gradient(ellipse at 85% 75%, rgba(201,168,76,.08), transparent 35%),
+    linear-gradient(135deg, #080808, #171717 55%, #090909);
+}
+
+.sell-container {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 45px;
+  background: rgba(26,26,26,.88);
+  border: 1px solid rgba(201,168,76,.25);
+  border-radius: 22px;
+  box-shadow: 0 25px 70px rgba(0,0,0,.55);
+  backdrop-filter: blur(15px);
+}
+
+.sell-container h1 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  margin-bottom: 14px;
+  color: var(--gold-light);
+}
+
+.sell-subtitle {
+  font-size: .98rem;
+  color: #b8b8b8;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.form-group {
+  margin-bottom: 23px;
+}
+
+.form-group label {
+  color: var(--gold-light);
+  font-size: .78rem;
+  letter-spacing: 1px;
+}
+
+.sell-container input,
+.sell-container textarea {
+  background: #101010;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  padding: 16px;
+  color: white;
+  transition: .3s ease;
+}
+
+.sell-container input:hover,
+.sell-container textarea:hover {
+  border-color: rgba(201,168,76,.45);
+}
+
+.sell-container input:focus,
+.sell-container textarea:focus {
+  border-color: var(--gold);
+  background: #151515;
+  box-shadow: 0 0 0 4px rgba(201,168,76,.10);
+}
+
+.image-upload-box {
+  border: 2px dashed rgba(201,168,76,.65);
+  background: rgba(201,168,76,.06);
+  border-radius: 15px;
+  padding: 35px 20px;
+  transition: .3s ease;
+}
+
+.image-upload-box:hover {
+  border-color: var(--gold-light);
+  background: rgba(201,168,76,.12);
+  transform: translateY(-2px);
+}
+
+.image-upload-box i {
+  font-size: 42px;
+  color: var(--gold);
+}
+
+.image-upload-box strong {
+  color: white;
+  font-size: 1.05rem;
+}
+
+#imagePreview {
+  margin-top: 20px;
+}
+
+.preview-item {
+  border: 1px solid rgba(201,168,76,.3);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.submit-btn {
+  padding: 18px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e8c97a, #b88b36);
+  box-shadow: 0 8px 25px rgba(201,168,76,.18);
+  font-size: 1rem;
+  letter-spacing: .5px;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, #f3d995, #c9a84c);
+  box-shadow: 0 12px 30px rgba(201,168,76,.3);
+}
+
+.sell-benefits {
+  margin-top: 45px;
+  padding: 30px;
+  background: rgba(10,10,10,.65);
+  border: 1px solid rgba(201,168,76,.16);
+  border-radius: 15px;
+}
+
+.sell-benefits h3 {
+  color: var(--gold-light);
+}
+
+.sell-benefits li {
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .sell-page-wrapper {
+    padding: 95px 12px 45px;
+  }
+
+  .sell-container {
+    padding: 28px 20px;
+    border-radius: 15px;
+  }
+
+  .sell-benefits {
+    padding: 22px 18px;
+  }
+}
+
+
+/* =========================================
+   MASITSA MOTORS — PREMIUM ADMIN DASHBOARD
+========================================= */
+
+body:has(.admin-container) {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(201,168,76,.14), transparent 38%),
+    radial-gradient(ellipse at 85% 85%, rgba(201,168,76,.08), transparent 38%),
+    linear-gradient(135deg, #080808, #191919 55%, #080808);
+}
+
+.admin-container {
+  width: min(900px, 92%);
+  margin: 0 auto;
+  padding: 65px 0;
+}
+
+.admin-container > h1 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold-light);
+  font-size: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+.admin-container section {
+  background: rgba(26,26,26,.94);
+  border: 1px solid rgba(201,168,76,.24);
+  border-radius: 18px;
+  padding: 38px;
+  margin-bottom: 25px;
+  box-shadow: 0 20px 55px rgba(0,0,0,.45);
+}
+
+.admin-container section h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold-light);
+  font-size: 1.7rem;
+  margin-bottom: 28px;
+}
+
+.admin-container section h3 {
+  color: var(--gold);
+  margin: 25px 0 12px;
+}
+
+.admin-container input:not([type="file"]) {
+  display: block;
+  width: 100%;
+  padding: 15px 17px;
+  margin-bottom: 17px;
+  background: #101010;
+  color: white;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: .95rem;
+  transition: .3s ease;
+}
+
+.admin-container input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,168,76,.12);
+}
+
+.admin-container input::placeholder {
+  color: #888;
+}
+
+.admin-container input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  background: #101010;
+  border: 1px dashed var(--gold);
+  border-radius: 10px;
+  color: var(--grey);
+  cursor: pointer;
+}
+
+.admin-container button {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #e8c97a, #b88b36);
+  color: #080808;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.admin-container button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(201,168,76,.25);
+}
+
+.admin-container button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#loginForm button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+#uploadBtn {
+  width: 100%;
+  margin-top: 15px;
+}
+
+#logoutBtn {
+  margin-top: 18px;
+  background: #292020;
+  color: #ff8585;
+  border: 1px solid rgba(239,68,68,.35);
+}
+
+#logoutBtn:hover {
+  background: #7f1d1d;
+  color: white;
+}
+
+#imageStatus,
+#loginStatus,
+#status {
+  color: var(--grey);
+  margin-top: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#imagePreview > div {
+  border: 1px solid rgba(201,168,76,.3);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+#imagePreview img {
+  border-radius: 8px;
+}
+
+#imagePreview button {
+  padding: 0;
+}
+
+@media (max-width: 600px) {
+  .admin-container {
+    padding: 35px 0;
+  }
+
+  .admin-container section {
+    padding: 25px 18px;
+  }
+
+  .admin-container > h1 {
+    margin-bottom: 28px;
+  }
+}
+
+
+/* =========================================
+   PROJECT CAR DETAILS — IMAGE & WHATSAPP
+========================================= */
+
+.project-details-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.project-details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  gap: 35px;
+  align-items: start;
+}
+
+/* Main vehicle image */
+.project-gallery #mainProjectImage {
+  width: 100%;
+  max-width: 650px;
+  height: 400px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: #111;
+}
+
+/* Image thumbnails */
+.project-thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.project-thumbnails img {
+  width: 90px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: 0.2s ease;
+}
+
+.project-thumbnails img:hover {
+  border-color: var(--gold);
+  transform: scale(1.04);
+}
+
+/* Vehicle information */
+.project-details-info {
+  padding: 20px;
+}
+
+.project-details-info h1 {
+  margin: 12px 0;
+}
+
+.project-details-info h2 {
+  margin: 15px 0;
+  color: var(--gold);
+}
+
+.project-details-info p {
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+/* Green WhatsApp button */
+.project-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 25px;
+  padding: 14px 24px;
+  background: #25D366;
+  color: #fff !important;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.project-whatsapp:hover {
+  background: #128C7E;
+  transform: translateY(-2px);
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  .project-details-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .project-gallery #mainProjectImage {
+    height: 280px;
+  }
+
+  .project-details-info {
+    padding: 10px 0;
+  }
+
+  .project-thumbnails img {
+    width: 75px;
+    height: 60px;
+  }
+
+  .project-whatsapp {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* ==========================================
+   MASITSA MOTORS — PREMIUM PROJECT CARS
+   BLACK & GOLD DESIGN
+========================================== */
+
+.project-cars-page {
+  background: #101010;
+  color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* PAGE HERO */
+
+.project-hero {
+  background:
+    linear-gradient(135deg, #111111, #242018, #101010);
+  padding: 85px 20px;
+  text-align: center;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.project-hero h1 {
+  color: #d4af37;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.project-hero p {
+  color: #c5c5c5;
+  font-size: 1.05rem;
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+/* LISTINGS SECTION */
+
+.project-listings {
+  max-width: 1250px;
+  margin: auto;
+  padding: 55px 25px 75px;
+}
+
+.project-listings > h2 {
+  color: #d4af37;
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+}
+
+/* CATEGORY FILTERS */
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.project-filters button {
+  background: #1d1d1d;
+  color: #e5e5e5;
+  border: 1px solid #444;
+  border-radius: 30px;
+  padding: 12px 22px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.project-filters button:hover,
+.project-filters button.active {
+  background: #d4af37;
+  color: #111;
+  border-color: #d4af37;
+}
+
+/* VEHICLE GRID */
+
+#projectCarsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+/* VEHICLE CARD */
+
+.project-car-card {
+  background: #1b1b1b;
+  border: 1px solid #333;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-car-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(212, 175, 55, 0.7);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* VEHICLE IMAGE */
+
+.project-car-card > img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  background: #292929;
+  transition: transform 0.4s ease;
+}
+
+.project-car-card:hover > img {
+  transform: scale(1.04);
+}
+
+/* CARD INFORMATION */
+
+.project-car-info {
+  padding: 22px;
+}
+
+.project-car-info .project-category {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.12);
+  color: #d4af37;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 13px;
+}
+
+.project-car-info h3:first-of-type {
+  color: #fff;
+  font-size: 1.25rem;
+  margin-bottom: 15px;
+}
+
+.project-car-info p {
+  color: #bdbdbd;
+  font-size: 0.9rem;
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.project-car-info p strong {
+  color: #e0e0e0;
+}
+
+.project-car-info h3:last-of-type {
+  color: #d4af37;
+  font-size: 1.35rem;
+  margin: 20px 0;
+}
+
+/* VIEW DETAILS BUTTON */
+
+.project-car-info a {
+  display: block;
+  text-align: center;
+  background: #d4af37;
+  color: #111 !important;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 13px 18px;
+  border-radius: 7px;
+  transition: 0.3s ease;
+}
+
+.project-car-info a:hover {
+  background: #f0cf65;
+  transform: translateY(-2px);
+}
+
+/* EMPTY / LOADING MESSAGES */
+
+#projectCarsGrid > p {
+  color: #ccc;
+  padding: 25px 0;
+  grid-column: 1 / -1;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+  #projectCarsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .project-hero {
+    padding: 60px 18px;
+  }
+
+  .project-listings {
+    padding: 35px 15px 55px;
+  }
+
+  #projectCarsGrid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .project-car-card > img {
+    height: 220px;
+  }
+
+  .project-filters {
+    gap: 8px;
+  }
+
+  .project-filters button {
+    padding: 10px 15px;
+    font-size: 0.82rem;
+  }
+}
+
+/* ==========================================
+   MASITSA MOTORS
+   PREMIUM PROJECT VEHICLE DETAILS
+========================================== */
+
+.project-details-page {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 45px 25px 80px;
+  color: #f5f5f5;
+}
+
+/* BACK LINK */
+
+.project-details-page .back-link {
+  display: inline-block;
+  color: #d4af37;
+  text-decoration: none;
+  margin-bottom: 30px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.project-details-page .back-link:hover {
+  color: #f5d76e;
+  transform: translateX(-4px);
+}
+
+/* MAIN LAYOUT */
+
+.project-details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  gap: 35px;
+  align-items: start;
+}
+
+/* GALLERY */
+
+.project-gallery {
+  background: #191919;
+  border: 1px solid #333;
+  border-radius: 15px;
+  padding: 18px;
+}
+
+.project-gallery #mainProjectImage {
+  width: 100%;
+  height: 430px;
+  object-fit: contain;
+  display: block;
+  background: #101010;
+  border-radius: 10px;
+}
+
+/* THUMBNAILS */
+
+.project-thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.project-thumbnails img {
+  width: 95px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid #383838;
+  transition: 0.3s ease;
+}
+
+.project-thumbnails img:hover {
+  border-color: #d4af37;
+  transform: translateY(-3px);
+}
+
+/* INFORMATION PANEL */
+
+.project-details-info {
+  background: #1b1b1b;
+  border: 1px solid #333;
+  border-radius: 15px;
+  padding: 30px;
+}
+
+.project-details-info .project-category {
+  display: inline-block;
+  color: #d4af37;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 25px;
+  padding: 8px 15px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.project-details-info h1 {
+  color: #fff;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  margin: 20px 0 12px;
+}
+
+.project-details-info h2 {
+  color: #d4af37;
+  font-size: 1.8rem;
+  margin: 15px 0 25px;
+}
+
+.project-details-info p {
+  color: #c5c5c5;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin: 13px 0;
+}
+
+.project-details-info p strong {
+  color: #fff;
+}
+
+.project-details-info h3 {
+  color: #d4af37;
+  margin: 25px 0 10px;
+  font-size: 1.1rem;
+}
+
+/* WHATSAPP BUTTON */
+
+.project-details-info .project-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 30px;
+  padding: 16px 20px;
+  background: #25D366;
+  color: #fff !important;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.project-details-info .project-whatsapp:hover {
+  background: #128C7E;
+  transform: translateY(-3px);
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 850px) {
+  .project-details-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .project-gallery #mainProjectImage {
+    height: 380px;
+  }
+}
+
+@media (max-width: 600px) {
+  .project-details-page {
+    padding: 25px 15px 50px;
+  }
+
+  .project-gallery {
+    padding: 10px;
+  }
+
+  .project-gallery #mainProjectImage {
+    height: 260px;
+  }
+
+  .project-details-info {
+    padding: 22px 18px;
+  }
+
+  .project-thumbnails img {
+    width: 75px;
+    height: 60px;
+  }
+
+  .project-details-info h2 {
+    font-size: 1.5rem;
+  }
+}

@@ -1,33 +1,115 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Sell Your Car — Masitsa Motors</title>
+
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    .image-upload-box {
+      border: 2px dashed var(--gold);
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(255,255,255,0.03);
+      transition: 0.3s ease;
+    }
+
+    .image-upload-box:hover {
+      background: rgba(255,255,255,0.07);
+    }
+
+    .image-upload-box i {
+      font-size: 35px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .image-upload-box p {
+      margin: 8px 0;
+    }
+
+    #imagePreview {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .preview-item {
+      position: relative;
+      height: 110px;
+    }
+
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .remove-image {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      border: none;
+      border-radius: 50%;
+      width: 25px;
+      height: 25px;
+      background: #dc2626;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #imageStatus {
+      font-size: 0.85rem;
+      color: var(--grey2);
+      margin-top: 10px;
+    }
+
+    .upload-note {
+      font-size: 0.8rem;
+      color: var(--grey2);
+      margin-top: 10px;
+    }
+  </style>
 </head>
+
 <body>
 
 <!-- HEADER -->
 <header id="mainHeader">
   <div class="logo">Masitsa Motors</div>
+
   <button class="menu-toggle" id="menuToggle" aria-label="Menu">
     <i class="fas fa-bars"></i>
   </button>
+
   <nav id="navbar">
     <a href="index.html">Home</a>
     <a href="cars.html" class="btn">Browse Inventory</a>
+    <a href="market.html">Marketplace</a>
+     <a href="project-cars.html">Project Cars</a>
     <a href="sell-car.html">Sell Your Car</a>
     <a href="index.html#about">About</a>
     <a href="index.html#contact">Contact</a>
   </nav>
 </header>
 
+<!-- SELL PAGE -->
 <div class="sell-page-wrapper">
   <div class="sell-container">
 
     <h1>🚗 Sell Your Car</h1>
+
     <p class="sell-subtitle">
       Let us help you find serious buyers faster. Submit your vehicle details
       below and our team will review your listing within 24 hours.
@@ -38,59 +120,104 @@
 
       <div class="form-group">
         <label for="brand">Car Brand *</label>
-        <input type="text" id="brand" placeholder="e.g. Toyota, BMW, Mercedes" required>
+        <input type="text" id="brand"
+               placeholder="e.g. Toyota, BMW, Mercedes" required>
       </div>
 
       <div class="form-group">
         <label for="model">Model *</label>
-        <input type="text" id="model" placeholder="e.g. Hilux, X5, C-Class" required>
+        <input type="text" id="model"
+               placeholder="e.g. Hilux, X5, C-Class" required>
       </div>
 
       <div class="form-group">
         <label for="year">Year</label>
-        <input type="number" id="year" placeholder="e.g. 2021" min="1990" max="2026">
+        <input type="number" id="year"
+               placeholder="e.g. 2021" min="1990" max="2027">
       </div>
 
       <div class="form-group">
         <label for="price">Asking Price (Ksh) *</label>
-        <input type="number" id="price" placeholder="e.g. 2500000" required>
+        <input type="number" id="price"
+               placeholder="e.g. 2500000" min="1" required>
       </div>
 
       <div class="form-group">
         <label for="whatsapp">WhatsApp Number *</label>
-        <input type="tel" id="whatsapp" placeholder="e.g. 0712345678" required>
+        <input type="tel" id="whatsapp"
+               placeholder="e.g. 0712345678" required>
       </div>
 
       <div class="form-group">
         <label for="email">Email Address *</label>
-        <input type="email" id="email" placeholder="yourname@email.com" required>
+        <input type="email" id="email"
+               placeholder="yourname@email.com" required>
       </div>
 
       <div class="form-group">
         <label for="reason">Reason for Selling</label>
-        <textarea id="reason" placeholder="Tell buyers why you're selling this vehicle…"></textarea>
+        <textarea id="reason"
+                  placeholder="Tell buyers why you're selling this vehicle..."></textarea>
       </div>
 
+      <!-- DIRECT PHOTO UPLOAD -->
       <div class="form-group">
-        <label for="image">Car Photo (URL)</label>
-        <input type="url" id="image" placeholder="https://example.com/my-car.jpg">
-        <p id="imageStatus" style="font-size:0.8rem;color:var(--grey2);margin-top:6px;">
-          Paste a direct image link (Google Drive, Imgur, etc.) or leave blank
+
+        <label for="images">Upload Car Photos *</label>
+
+        <label for="images" class="image-upload-box"
+               style="display:block;">
+
+          <i class="fas fa-cloud-arrow-up"></i>
+
+          <p><strong>Choose your vehicle photos</strong></p>
+
+          <p>Click here to browse photos on your device</p>
+
+          <p class="upload-note">
+            JPG, PNG or WEBP · Maximum 8 photos · 10MB per photo
+          </p>
+
+        </label>
+
+        <input
+          type="file"
+          id="images"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          style="display:none;"
+        >
+
+        <!-- IMAGE PREVIEWS -->
+        <div id="imagePreview"></div>
+
+        <p id="imageStatus" aria-live="polite">
+          No photos selected yet.
         </p>
+
       </div>
 
-      <button class="submit-btn" id="submitBtn" onclick="submitCar()">
+      <!-- SUBMIT -->
+      <button class="submit-btn"
+              id="submitBtn"
+              type="button"
+              onclick="submitCar()">
+
+        <i class="fas fa-paper-plane"></i>
         Submit Listing for Review
+
       </button>
 
     </div>
 
     <!-- STATUS OUTPUT -->
-    <div id="status"></div>
+    <div id="status" aria-live="polite"></div>
 
     <!-- BENEFITS -->
     <div class="sell-benefits">
+
       <h3>Why Sell Through Masitsa Motors?</h3>
+
       <ul>
         <li>✔ Reach thousands of serious buyers</li>
         <li>✔ Professional listing review within 24 hours</li>
@@ -98,31 +225,48 @@
         <li>✔ Secure, transparent and straightforward process</li>
         <li>✔ Faster vehicle exposure via our social channels</li>
       </ul>
+
     </div>
 
   </div>
 </div>
 
 <!-- WHATSAPP FLOAT -->
-<a href="https://wa.me/254743485587?text=Hello%20Masitsa%20Motors%2C%20I%20want%20to%20sell%20my%20car." class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+<a href="https://wa.me/254743485587?text=Hello%20Masitsa%20Motors%2C%20I%20want%20to%20sell%20my%20car."
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat on WhatsApp">
+
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+    alt="WhatsApp"
+  >
+
 </a>
 
+<!-- NAVIGATION SCRIPT -->
 <script>
-  // Navbar
-  const header = document.getElementById('mainHeader');
-  window.addEventListener('scroll', () => {
-    header.classList.toggle('scrolled', window.scrollY > 50);
+  const header = document.getElementById("mainHeader");
+
+  window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", window.scrollY > 50);
   });
-  document.getElementById('menuToggle').addEventListener('click', function() {
-    const nav = document.getElementById('navbar');
-    nav.classList.toggle('active');
-    this.innerHTML = nav.classList.contains('active')
+
+  document.getElementById("menuToggle").addEventListener("click", function () {
+
+    const nav = document.getElementById("navbar");
+
+    nav.classList.toggle("active");
+
+    this.innerHTML = nav.classList.contains("active")
       ? '<i class="fas fa-times"></i>'
       : '<i class="fas fa-bars"></i>';
+
   });
 </script>
 
+<!-- FIREBASE AND CLOUDINARY UPLOAD LOGIC -->
 <script type="module" src="sell-car.js"></script>
 
 </body>

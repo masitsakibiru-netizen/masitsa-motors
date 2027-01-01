@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masitsa Motors Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="admin-container">
+    <h1>Masitsa Motors Admin</h1>
+
+    <!-- ADMIN LOGIN -->
+    <section id="loginSection">
+      <h2>Administrator Login</h2>
+
+      <form id="loginForm">
+        <input
+          type="email"
+          id="adminEmail"
+          placeholder="Administrator email"
+          required
+        >
+
+        <input
+          type="password"
+          id="adminPassword"
+          placeholder="Password"
+          required
+        >
+
+        <button type="submit">Sign In</button>
+      </form>
+
+      <p id="loginStatus"></p>
+    </section>
+
+    <!-- ADMIN UPLOAD FORM -->
+    <section id="uploadSection" style="display:none;">
+
+      <h2>Upload New Vehicle</h2>
+
+      <input type="text" id="brand" placeholder="Vehicle Brand *" required>
+
+      <input type="text" id="model" placeholder="Vehicle Model *" required>
+
+      <input type="number" id="year" placeholder="Year">
+
+      <input type="number" id="price" placeholder="Price (KSh) *" required>
+
+      <input type="text" id="fuel" placeholder="Fuel Type">
+
+      <input type="text" id="transmission" placeholder="Transmission">
+
+      <input type="number" id="mileage" placeholder="Mileage (KM)">
+
+      <h3>Vehicle Photos</h3>
+
+      <input
+        type="file"
+        id="images"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+      >
+
+      <p id="imageStatus">Select up to 8 photos.</p>
+
+      <div
+        id="imagePreview"
+        style="display:flex;flex-wrap:wrap;gap:10px;margin:15px 0;"
+      ></div>
+
+      <button type="button" id="uploadBtn">
+        Upload Car
+      </button>
+
+      <p id="status"></p>
+
+      <button type="button" id="logoutBtn">
+        Sign Out
+      </button>
+
+    </section>
+  </main>
+
+  <script type="module">
+
+    import { db, auth } from "./firebase.js";
+
+    import {
+      collection,
+      addDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    import {
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+
+    // ADMIN CONFIGURATION
+
+    const ADMIN_UID = "fBHlmdBBuXNQ7y1dbsuIK7hbCCu2";
+
+    const CLOUD_NAME = "ddbladyps";
+    const UPLOAD_PRESET = "masitsa_upload";
+
+    const MAX_IMAGES = 8;
+    const MAX_SIZE = 10 * 1024 * 1024;
+
+    const ALLOWED_TYPES = [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ];
+
+
+    // PAGE ELEMENTS
+
+    const loginSection = document.getElementById("loginSection");
+    const uploadSection = document.getElementById("uploadSection");
+
+    const loginStatus = document.getElementById("loginStatus");
+    const status = document.getElementById("status");
+
+    const imageInput = document.getElementById("images");
+    const imagePreview = document.getElementById("imagePreview");
+    const imageStatus = document.getElementById("imageStatus");
+
+    const uploadBtn = document.getElementById("uploadBtn");
+
+    let selectedImages = [];
+
+
+    // CHECK ADMIN LOGIN
+
+    onAuthStateChanged(auth, async (user) => {
+
+      if (user && user.uid === ADMIN_UID) {
+
+        loginSection.style.display = "none";
+        uploadSection.style.display = "block";
+
+      } else {
+
+        uploadSection.style.display = "none";
+        loginSection.style.display = "block";
+
+        if (user) {
+          await signOut(auth);
+          loginStatus.textContent =
+            "Access denied. Administrator account required.";
+        }
+
+      }
+
+    });
+
+
+    // ADMIN LOGIN
+
+    document.getElementById("loginForm").addEventListener(
+      "submit",
+      async (event) => {
+
+        event.preventDefault();
+
+        loginStatus.textContent = "Signing in...";
+
+        const email = document.getElementById("adminEmail").value;
+        const password = document.getElementById("adminPassword").value;
+
+        try {
+
+          const result = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+          );
+
+          if (result.user.uid !== ADMIN_UID) {
+
+            await signOut(auth);
+
+            loginStatus.textContent =
+              "Access denied. Administrator account required.";
+
+            return;
+          }
+
+          loginStatus.textContent = "Login successful.";
+
+        } catch (error) {
+
+          loginStatus.textContent = error.message;
+
+        }
+
+      }
+    );
+
+
+    // SELECT AND VALIDATE IMAGES
+
+    imageInput.addEventListener("change", function () {
+
+      const files = Array.from(this.files);
+
+      if (files.length > MAX_IMAGES) {
+
+        alert("You can select a maximum of 8 photos.");
+
+        this.value = "";
+        selectedImages = [];
+
+        renderPreviews();
+        return;
+
+      }
+
+      const invalid = files.find(file =>
+        !ALLOWED_TYPES.includes(file.type) ||
+        file.size > MAX_SIZE
+      );
+
+      if (invalid) {
+
+        alert(
+          "Only JPG, PNG and WEBP images up to 10MB each are allowed."
+        );
+
+        this.value = "";
+        selectedImages = [];
+
+        renderPreviews();
+        return;
+
+      }
+
+      selectedImages = files;
+
+      renderPreviews();
+
+    });
+
+
+    // DISPLAY IMAGE PREVIEWS
+
+    function renderPreviews() {
+
+      imagePreview.innerHTML = "";
+
+      selectedImages.forEach((file, index) => {
+
+        const wrapper = document.createElement("div");
+
+        wrapper.style.cssText =
+          "position:relative;width:110px;height:100px;";
+
+        const img = document.createElement("img");
+
+        img.src = URL.createObjectURL(file);
+
+        img.style.cssText =
+          "width:100%;height:100%;object-fit:cover;border-radius:8px;";
+
+        const remove = document.createElement("button");
+
+        remove.type = "button";
+        remove.textContent = "×";
+
+        remove.style.cssText =
+          "position:absolute;top:3px;right:3px;background:#dc2626;color:white;border:0;border-radius:50%;width:25px;height:25px;cursor:pointer;";
+
+        remove.addEventListener("click", () => {
+
+          selectedImages.splice(index, 1);
+
+          renderPreviews();
+
+        });
+
+        wrapper.appendChild(img);
+        wrapper.appendChild(remove);
+
+        imagePreview.appendChild(wrapper);
+
+      });
+
+      imageStatus.textContent =
+        `${selectedImages.length} photo(s) selected.`;
+
+    }
+
+
+    // UPLOAD IMAGES TO CLOUDINARY
+
+    async function uploadImages() {
+
+      const uploadedUrls = [];
+
+      for (let i = 0; i < selectedImages.length; i++) {
+
+        imageStatus.textContent =
+          `Uploading photo ${i + 1} of ${selectedImages.length}...`;
+
+        const formData = new FormData();
+
+        formData.append("file", selectedImages[i]);
+        formData.append("upload_preset", UPLOAD_PRESET);
+
+        const response = await fetch(
+          `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+          {
+            method: "POST",
+            body: formData
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.secure_url) {
+
+          throw new Error(
+            result.error?.message || "Cloudinary upload failed."
+          );
+
+        }
+
+        uploadedUrls.push(result.secure_url);
+
+      }
+
+      return uploadedUrls;
+
+    }
+
+
+    // UPLOAD VEHICLE
+
+    uploadBtn.addEventListener("click", async () => {
+
+      if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+
+        status.textContent = "Administrator access required.";
+        return;
+
+      }
+
+      const brand = document.getElementById("brand").value.trim();
+      const model = document.getElementById("model").value.trim();
+      const year = document.getElementById("year").value.trim();
+
+      const price = Number(
+        document.getElementById("price").value
+      );
+
+      const fuel = document.getElementById("fuel").value.trim();
+
+      const transmission =
+        document.getElementById("transmission").value.trim();
+
+      const mileageValue =
+        document.getElementById("mileage").value.trim();
+
+      const mileage = mileageValue ? Number(mileageValue) : 0;
+
+      if (!brand || !model || !document.getElementById("price").value) {
+
+        status.textContent =
+          "Please enter the brand, model and price.";
+
+        return;
+
+      }
+
+      if (!Number.isFinite(price) || price <= 0) {
+
+        status.textContent = "Please enter a valid price.";
+        return;
+
+      }
+
+      if (mileageValue && (!Number.isFinite(mileage) || mileage < 0)) {
+
+        status.textContent = "Please enter a valid mileage.";
+        return;
+
+      }
+
+      if (
+        year &&
+        (!Number.isInteger(Number(year)) ||
+         Number(year) < 1900 ||
+         Number(year) > new Date().getFullYear() + 1)
+      ) {
+
+        status.textContent = "Please enter a valid vehicle year.";
+        return;
+
+      }
+
+      if (selectedImages.length === 0) {
+
+        status.textContent = "Please select at least one vehicle photo.";
+        return;
+
+      }
+
+      uploadBtn.disabled = true;
+      uploadBtn.textContent = "Uploading...";
+
+      try {
+
+        // STEP 1: UPLOAD PHOTOS TO CLOUDINARY
+
+        status.textContent = "Uploading photos to Cloudinary...";
+
+        const imageUrls = await uploadImages();
+
+        // STEP 2: SAVE VEHICLE DETAILS TO FIRESTORE
+
+        status.textContent = "Saving vehicle details to Firebase...";
+
+        await addDoc(collection(db, "car"), {
+
+          Brand: brand,
+          Model: model,
+          Year: year || "",
+          Price: price,
+          Fuel: fuel,
+          Transmission: transmission,
+          Mileage: mileage,
+
+          Image: imageUrls[0],
+          Images: imageUrls,
+
+          likes: 0,
+          views: 0,
+
+          CreatedAt: serverTimestamp()
+
+        });
+
+        // STEP 3: SUCCESS
+
+        status.textContent =
+          "Success! Vehicle uploaded and published to public inventory.";
+
+        document.getElementById("brand").value = "";
+        document.getElementById("model").value = "";
+        document.getElementById("year").value = "";
+        document.getElementById("price").value = "";
+        document.getElementById("fuel").value = "";
+        document.getElementById("transmission").value = "";
+        document.getElementById("mileage").value = "";
+
+        imageInput.value = "";
+        selectedImages = [];
+
+        renderPreviews();
+
+      } catch (error) {
+
+        console.error("Vehicle upload error:", error);
+
+        status.textContent =
+          "Upload failed: " + error.message;
+
+      } finally {
+
+        uploadBtn.disabled = false;
+        uploadBtn.textContent = "Upload Car";
+
+      }
+
+    });
+
+
+    // ADMIN LOGOUT
+
+    document.getElementById("logoutBtn").addEventListener(
+      "click",
+      async () => {
+
+        await signOut(auth);
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>

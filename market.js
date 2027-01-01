@@ -1,4 +1,6 @@
+```javascript
 import { db } from "./firebase.js";
+
 import {
   collection,
   getDocs
@@ -6,63 +8,121 @@ import {
 
 const marketplaceGrid = document.getElementById("marketplaceGrid");
 
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function (char) {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    return entities[char];
+  });
+}
+
 async function loadMarketplaceCars() {
+  if (!marketplaceGrid) {
+    console.error("Marketplace grid not found in market.html");
+    return;
+  }
+
   try {
-    const snapshot = await getDocs(collection(db, "sellerCars"));
-
-    const approved = [];
-    snapshot.forEach(d => {
-      const car = d.data();
-      if (car.Status === "Approved") approved.push(car);
-    });
-
-    if (approved.length === 0) {
-      marketplaceGrid.innerHTML = `
-        <div class="empty-state">
-          <i class="fas fa-store"></i>
-          <p>No marketplace cars approved yet. Check back soon!</p>
-        </div>
-      `;
-      return;
-    }
+    const carsRef = collection(db, "marketplaceCars");
+    const snapshot = await getDocs(carsRef);
 
     marketplaceGrid.innerHTML = "";
 
-    approved.forEach(car => {
-      const waMsg = encodeURIComponent(
-        `Hello Masitsa Motors! I am interested in the *${car.Brand || ""} ${car.Model || ""}* in the local marketplace at *Ksh ${Number(car.Price || 0).toLocaleString()}*. Please connect me with the seller.`
+    if (snapshot.empty) {
+      marketplaceGrid.textContent = "No marketplace cars approved yet. Check back soon!";
+      return;
+    }
+
+    snapshot.forEach(function (carDoc) {
+      const car = carDoc.data();
+
+      const brand = escapeHTML(car.Brand || "Unknown brand");
+      const model = escapeHTML(car.Model || "Unknown model");
+      const year = escapeHTML(car.Year || "");
+      const reason = escapeHTML(car.Reason || "");
+      const image = escapeHTML(car.Image || "imgs/hero.jpg");
+
+      const price = Number(car.Price || 0).toLocaleString("en-KE");
+
+      const message = encodeURIComponent(
+        "Hello Masitsa Motors! I am interested in the " +
+        (car.Brand || "") + " " +
+        (car.Model || "") +
+        " in the local marketplace at Ksh " + price +
+        ". Please connect me with the seller."
       );
 
-      marketplaceGrid.innerHTML += `
-        <div class="car-card">
-          <img src="${car.Image || 'imgs/hero.jpg'}"
-               alt="${car.Brand} ${car.Model}"
-               onerror="this.src='imgs/hero.jpg'">
-          <div class="car-info">
-            <h3>${car.Brand || ""} ${car.Model || ""}</h3>
-            <div class="car-details">
-              ${car.Year ? `<p><strong>Year:</strong> ${car.Year}</p>` : ""}
-              <p><strong>Status:</strong> <span style="color:#22C55E">✅ Verified</span></p>
-            </div>
-            <p class="price">Ksh ${Number(car.Price || 0).toLocaleString()}</p>
-            ${car.Reason ? `<p style="color:var(--grey2);font-size:0.82rem;margin-bottom:14px;">${car.Reason}</p>` : ""}
-            <a class="btn-wa" href="https://wa.me/254743485587?text=${waMsg}" target="_blank">
-              <i class="fab fa-whatsapp"></i> Enquire via Masitsa Motors
-            </a>
-          </div>
-        </div>
-      `;
+      const card = document.createElement("div");
+      card.className = "car-card";
+
+      const img = document.createElement("img");
+      img.src = image;
+      img.alt = brand + " " + model;
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = "imgs/hero.jpg";
+      };
+
+      const info = document.createElement("div");
+      info.className = "car-info";
+
+      const heading = document.createElement("h3");
+      heading.textContent = brand + " " + model;
+
+      const details = document.createElement("div");
+      details.className = "car-details";
+
+      if (year) {
+        const yearText = document.createElement("p");
+        yearText.textContent = "Year: " + year;
+        details.appendChild(yearText);
+      }
+
+      const status = document.createElement("p");
+      status.innerHTML = '<strong>Status:</strong> <span style="color:#22C55E">Verified</span>';
+
+      const priceElement = document.createElement("p");
+      priceElement.className = "price";
+      priceElement.textContent = "Ksh " + price;
+
+      info.appendChild(heading);
+      info.appendChild(details);
+      info.appendChild(status);
+      info.appendChild(priceElement);
+
+      if (reason) {
+        const reasonElement = document.createElement("p");
+        reasonElement.textContent = reason;
+        info.appendChild(reasonElement);
+      }
+
+      const whatsapp = document.createElement("a");
+      whatsapp.className = "btn-wa";
+      whatsapp.href = "https://wa.me/254743485587?text=" + message;
+      whatsapp.target = "_blank";
+      whatsapp.rel = "noopener noreferrer";
+      whatsapp.textContent = "Enquire via Masitsa Motors";
+
+      info.appendChild(whatsapp);
+
+      card.appendChild(img);
+      card.appendChild(info);
+
+      marketplaceGrid.appendChild(card);
     });
 
-  } catch (err) {
-    console.error("Marketplace load error:", err);
-    marketplaceGrid.innerHTML = `
-      <div class="empty-state">
-        <i class="fas fa-exclamation-triangle"></i>
-        <p>Failed to load marketplace cars. Please refresh.</p>
-      </div>
-    `;
+  } catch (error) {
+    console.error("Marketplace load error:", error);
+    marketplaceGrid.textContent =
+      "Failed to load marketplace cars. Please refresh.";
   }
 }
 
 loadMarketplaceCars();
+```

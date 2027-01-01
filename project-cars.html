@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Project Cars | Masitsa Motors</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="cars.html">Browse Inventory</a>
+      <a href="market.html">Marketplace</a>
+      <a href="project-cars.html">Project Cars</a>
+      <a href="sell-car.html">Sell Your Car</a>
+    </nav>
+  </header>
+
+  <main class="project-cars-page">
+
+    <section class="project-hero">
+      <h1>Project Cars</h1>
+      <p>
+        Discover repair projects, restoration vehicles and cars
+        available for spare parts.
+      </p>
+    </section>
+
+    <section class="project-listings">
+
+      <h2>Available Project Vehicles</h2>
+
+      <div class="project-filters">
+        <button type="button" data-category="All">All Projects</button>
+
+        <button type="button" data-category="Repair & Restoration">
+          Repair & Restoration
+        </button>
+
+        <button type="button" data-category="Spare Parts / Scrap">
+          Spare Parts / Scrap
+        </button>
+      </div>
+
+      <div id="projectCarsGrid">
+        <p>Loading project vehicles...</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="project-cars.js"></script>
+
+</body>
+</html>
