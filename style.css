@@ -2239,3 +2239,162 @@ body:has(.admin-container) {
     font-size: 1.5rem;
   }
 }
+
+
+/* =========================================
+   MASITSA MOTORS MARKETPLACE
+   PREMIUM BLACK & GOLD DESIGN
+========================================= */
+
+.marketplace-page {
+    background: #080808;
+    color: #f5f5f5;
+    min-height: 100vh;
+    padding-bottom: 60px;
+}
+
+.marketplace-hero {
+    text-align: center;
+    padding: 90px 20px 65px;
+    background: linear-gradient(135deg, #111, #050505);
+    border-bottom: 1px solid #b89b45;
+}
+
+.marketplace-hero h1 {
+    color: #d4af57;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 18px;
+}
+
+.marketplace-hero p {
+    color: #bbb;
+    max-width: 650px;
+    margin: 0 auto 25px;
+    line-height: 1.7;
+}
+
+.marketplace-hero .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #d4af57, #a88632);
+    color: #080808;
+    padding: 14px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.marketplace-listings {
+    max-width: 1250px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.marketplace-listings h2 {
+    color: #d4af57;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 35px;
+}
+
+#marketplaceGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+#marketplaceGrid .car-card {
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+#marketplaceGrid .car-card:hover {
+    transform: translateY(-6px);
+    border-color: #d4af57;
+}
+
+#marketplaceGrid .car-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+#marketplaceGrid .car-info {
+    padding: 22px;
+}
+
+#marketplaceGrid .car-info h3 {
+    color: #fff;
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+}
+
+#marketplaceGrid .car-details {
+    color: #bbb;
+    margin-bottom: 15px;
+}
+
+#marketplaceGrid .price {
+    color: #d4af57;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+#marketplaceGrid .btn-wa {
+    display: block;
+    text-align: center;
+    background: #20c968;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 20px;
+}
+
+#marketplaceGrid .btn-wa:hover {
+    background: #16a653;
+}
+
+.marketplace-page .empty-state {
+    color: #bbb;
+    text-align: center;
+    padding: 40px;
+    grid-column: 1 / -1;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    #marketplaceGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .marketplace-hero {
+        padding: 65px 18px 45px;
+    }
+
+    .marketplace-listings {
+        padding: 40px 16px;
+    }
+
+    .marketplace-listings h2 {
+        font-size: 1.6rem;
+    }
+
+    #marketplaceGrid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    #marketplaceGrid .car-card img {
+        height: 220px;
+    }
+}
